@@ -115,10 +115,13 @@ section{padding-block:96px}
 .ph{position:relative;border-radius:18px;overflow:hidden;border:1px dashed var(--gold2);background:repeating-linear-gradient(135deg,rgba(217,179,110,.08) 0 14px,rgba(255,251,245,.6) 14px 28px);display:grid;place-items:center;text-align:center;color:var(--muted)}
 .ph:first-child{grid-row:span 2}
 .tour{display:grid;grid-template-columns:minmax(0,340px) minmax(0,300px);justify-content:center;align-items:center;gap:40px;margin:0 0 44px}
+.tv{position:relative;width:100%}
+.snd{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);border:1px solid rgba(255,251,245,.7);background:rgba(62,42,29,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#FFFBF5;font:500 .68rem/1 var(--f-body);letter-spacing:.22em;text-transform:uppercase;padding:11px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.snd span{font-size:.9rem;margin-right:6px;letter-spacing:0}
 .tour video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:26px;box-shadow:0 24px 60px -24px rgba(62,42,29,.45);background:#efe7da}
 .tour p{margin:0;font-family:var(--f-serif);font-style:italic;font-size:1.35rem;line-height:1.45;color:var(--ink)}
 .tour .label{display:block;font-family:var(--f-body);font-style:normal;margin-bottom:10px}
-@media (max-width:700px){.tour{grid-template-columns:1fr;justify-items:center;text-align:center;gap:18px}.tour video{max-width:300px}}
+@media (max-width:700px){.tv{max-width:300px}.tour{grid-template-columns:1fr;justify-items:center;text-align:center;gap:18px}.tour video{max-width:300px}}
 .ph{margin:0;border:0;background:#efe7da}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
 .ph:hover img{transform:scale(1.04)}
@@ -339,7 +342,7 @@ a.row:hover{background:var(--white)}
         <div class="thread"><i></i></div>
         <p>A primeira impressão do seu paciente começa na recepção. Cada detalhe do ORA foi pensado para que ele perceba o valor do seu atendimento antes mesmo da consulta.</p>
       </div>
-      <div class="tour"><video src="img/ora-tour.mp4" poster="img/ora-tour.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Tour em vídeo pelo ORA Coworking de Saúde"></video><p><span class="label">Tour em vídeo</span>Conheça o ORA por dentro: recepção, consultórios e a vista para o morro.</p></div>
+      <div class="tour"><div class="tv"><video id="tourv" src="img/ora-tour.mp4" poster="img/ora-tour.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Tour em vídeo pelo ORA Coworking de Saúde"></video><button class="snd" id="snd" type="button" aria-pressed="false"><span>♪</span> Ouvir com som</button></div><p><span class="label">Tour em vídeo</span>Conheça o ORA por dentro: recepção, consultórios e a vista para o morro.</p></div>
       <div class="gallery">
         <figure class="ph"><img src="img/espaco-recepcao.jpg" alt="Recepção do ORA com o logo dourado na parede, poltronas brancas e luz quente" loading="lazy" style="object-position:50% 40%"></figure>
         <figure class="ph"><img src="img/espaco-consultorio-mesa.jpg" alt="Mesa do consultório com painel ripado de madeira iluminado e a plaquinha Tudo aqui já foi uma oração" loading="lazy" style="object-position:50% 45%"></figure>
@@ -455,5 +458,6 @@ a.row:hover{background:var(--white)}
 <a class="wa-float" href="https://wa.me/5551991785354?text=Oi%21%20Vim%20pelo%20site%20do%20ORA%20Coworking%20de%20Sa%C3%BAde%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar com o ORA no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l1.1-1.3-1.9-1-.9.8a5 5 0 0 1-2.6-2.6l.8-.9-1-1.9L9.6 9z" stroke-width="1.2"/></svg><span>WhatsApp</span></a>
 <script>try{document.querySelectorAll('[data-until]').forEach(function(e){if(new Date()>=new Date(e.dataset.until+'T00:00:00-03:00'))e.remove()})}catch(e){}</script>
 
+<script>(function(){var v=document.getElementById('tourv'),b=document.getElementById('snd');if(!v||!b)return;b.addEventListener('click',function(){var on=v.muted;v.muted=!on;if(on){v.currentTime=0;v.play();}b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=on?'<span>♪</span> Sem som':'<span>♪</span> Ouvir com som';});})();</script>
 </body>
 </html>
