@@ -111,9 +111,12 @@ section{padding-block:96px}
 
 /* espaço */
 .space{background:linear-gradient(180deg,var(--cream),var(--champ))}
-.gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px}
+.gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:240px 240px 240px;gap:14px}
 .ph{position:relative;border-radius:18px;overflow:hidden;border:1px dashed var(--gold2);background:repeating-linear-gradient(135deg,rgba(217,179,110,.08) 0 14px,rgba(255,251,245,.6) 14px 28px);display:grid;place-items:center;text-align:center;color:var(--muted)}
 .ph:first-child{grid-row:span 2}
+.ph{margin:0;border:0;background:#efe7da}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.ph:hover img{transform:scale(1.04)}
 .ph span{font-family:var(--f-serif);font-style:italic;font-size:1.05rem}
 .ph small{display:block;font-family:var(--f-body);font-style:normal;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:4px}
 .feats{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
@@ -121,7 +124,7 @@ section{padding-block:96px}
 .feats svg{width:26px;height:26px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.3}
 .feats b{display:block;font-family:var(--f-serif);font-size:1.15rem;font-weight:500;color:var(--ink)}
 .feats p{color:var(--muted);font-size:.88rem}
-@media (max-width:860px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}.ph:first-child{grid-column:span 2;grid-row:auto}.feats{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:190px}.ph:first-child{grid-column:span 2;grid-row:span 2}.ph:last-child{grid-column:span 2}.feats{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.feats{grid-template-columns:1fr}}
 
 /* valores */
@@ -332,12 +335,14 @@ a.row:hover{background:var(--white)}
         <p>A primeira impressão do seu paciente começa na recepção. Cada detalhe do ORA foi pensado para que ele perceba o valor do seu atendimento antes mesmo da consulta.</p>
       </div>
       <div class="gallery">
-        <!-- FOTOS: substituir cada .ph por <img src="img/espaco-1.jpg" alt="..."> com object-fit:cover -->
-        <div class="ph"><div><span>Consultório</span><small>foto em breve</small></div></div>
-        <div class="ph"><div><span>Recepção</span><small>foto em breve</small></div></div>
-        <div class="ph"><div><span>Detalhes</span><small>foto em breve</small></div></div>
-        <div class="ph"><div><span>Maca</span><small>foto em breve</small></div></div>
-        <div class="ph"><div><span>Ambiente</span><small>foto em breve</small></div></div>
+        <figure class="ph"><img src="img/espaco-recepcao.jpg" alt="Recepção do ORA com o logo dourado na parede, poltronas brancas e luz quente" loading="lazy" style="object-position:50% 40%"></figure>
+        <figure class="ph"><img src="img/espaco-consultorio-mesa.jpg" alt="Mesa do consultório com painel ripado de madeira iluminado e a plaquinha Tudo aqui já foi uma oração" loading="lazy" style="object-position:50% 45%"></figure>
+        <figure class="ph"><img src="img/espaco-maca-vista.jpg" alt="Maca branca ao lado da janela com vista para o morro" loading="lazy" style="object-position:50% 50%"></figure>
+        <figure class="ph"><img src="img/espaco-entrada.jpg" alt="Entrada do ORA, com o consultório e a janela ao fundo" loading="lazy" style="object-position:50% 55%"></figure>
+        <figure class="ph"><img src="img/espaco-consultorio.jpg" alt="Consultório amplo com mesa, poltronas, espelho iluminado e vista" loading="lazy" style="object-position:50% 50%"></figure>
+        <figure class="ph"><img src="img/espaco-cafe.jpg" alt="Cantinho do café com cafeteira e suqueira de cristal" loading="lazy" style="object-position:40% 55%"></figure>
+        <figure class="ph"><img src="img/espaco-banheiro.jpg" alt="Banheiro com bancada de granito e espelho com LED" loading="lazy" style="object-position:50% 65%"></figure>
+        <figure class="ph"><img src="img/espaco-livros.jpg" alt="Livros Magia Negra e Do Morro à África na prateleira" loading="lazy" style="object-position:50% 52%"></figure>
       </div>
       <div class="feats">
         <div><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18v-5h14v5M7 13V9h5v4"/></svg><div><b>Consultório equipado</b><p>Maca e estrutura prontas para o seu atendimento.</p></div></div>
