@@ -414,9 +414,9 @@ a.row:hover{background:var(--white)}
         <span class="label">Agenda online</span>
         <h2>Horários livres</h2>
         <div class="thread"><i></i></div>
-        <p>Veja a disponibilidade em tempo real e escolha seus horários. A reserva é confirmada após o Pix.</p>
+        <p>Veja a disponibilidade em tempo real e escolha seus horários. A reserva é confirmada após o pagamento, por Pix ou cartão de crédito.</p>
       </div>
-      <ol class="ag-steps"><li><b>1</b>Escolha os horários</li><li><b>2</b>Envie pelo WhatsApp</li><li><b>3</b>Faça o Pix</li><li><b>4</b>Pronto, está na agenda</li></ol>
+      <ol class="ag-steps"><li><b>1</b>Escolha os horários</li><li><b>2</b>Envie pelo WhatsApp</li><li><b>3</b>Pague por Pix ou cartão</li><li><b>4</b>Pronto, está na agenda</li></ol>
       <div class="ag-card">
         <div class="ag-days" id="agDays" role="group" aria-label="Escolha o dia"></div>
         <div class="ag-slots" id="agSlots" role="group" aria-label="Horários"></div>
@@ -426,7 +426,7 @@ a.row:hover{background:var(--white)}
           <ul id="agList"></ul>
           <div class="ag-form"><input id="agNome" placeholder="Seu nome" autocomplete="name"><input id="agArea" placeholder="Sua área (ex.: psicologia)"></div>
           <a class="btn btn-gold" id="agBtn" href="#agenda" target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
-          <p class="ag-note">O horário fica reservado para você assim que o Pix for confirmado. Pacotes de horas também podem ser usados.</p>
+          <p class="ag-note">O horário fica reservado assim que o pagamento é confirmado: Pix ou link de pagamento no cartão de crédito. Pacotes de horas também podem ser usados.</p>
         </div>
         <p class="ag-upd" id="agUpd"></p>
       </div>
@@ -527,7 +527,7 @@ function renderSlots(){S.innerHTML='';for(var h=open;h<close;h++){(function(h){v
 function groups(){var g={},out=[];Object.keys(sel).forEach(function(id){var p=id.split('|');(g[p[0]]=g[p[0]]||[]).push(+p[1])});Object.keys(g).sort().forEach(function(k){var hs=g[k].sort(function(a,b){return a-b}),s=hs[0],p=s;for(var i=1;i<=hs.length;i++){if(hs[i]===p+1){p=hs[i];continue}out.push({k:k,a:s,b:p+1});s=hs[i];p=s}});return out}
 function renderSum(){var gs=groups(),tot=0;L.innerHTML='';gs.forEach(function(g){tot+=g.b-g.a;var li=document.createElement('li');li.textContent='• '+fmtDay(g.k)+', '+g.a+'h às '+g.b+'h ('+(g.b-g.a)+'h)';L.appendChild(li)});
 var n=document.getElementById('agNome').value.trim(),a=document.getElementById('agArea').value.trim();
-var msg='Oi! Vim pelo site e quero reservar o ORA 🕊️\n\n'+(gs.length?gs.map(function(g){return '• '+fmtDay(g.k)+', das '+g.a+'h às '+g.b+'h ('+(g.b-g.a)+'h)'}).join('\n')+'\nTotal: '+tot+'h':'(quero ver os horários disponíveis)')+'\n\nNome: '+n+'\nÁrea: '+a+'\n\nPode me enviar o Pix para confirmar?';
+var msg='Oi! Vim pelo site e quero reservar o ORA 🕊️\n\n'+(gs.length?gs.map(function(g){return '• '+fmtDay(g.k)+', das '+g.a+'h às '+g.b+'h ('+(g.b-g.a)+'h)'}).join('\n')+'\nTotal: '+tot+'h':'(quero ver os horários disponíveis)')+'\n\nNome: '+n+'\nÁrea: '+a+'\n\nPrefiro pagar por: ( ) Pix  ( ) link no cartão de crédito';
 B.href='https://wa.me/5551991785354?text='+encodeURIComponent(msg)}
 ['agNome','agArea'].forEach(function(i){document.getElementById(i).addEventListener('input',renderSum)});
 var t=new Date();for(var i=0;i<21;i++){var d=new Date(t.getTime()+i*864e5-3*3600e3);days.push(d.toISOString().slice(0,10))}
