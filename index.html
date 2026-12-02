@@ -115,6 +115,36 @@ section{padding-block:96px}
 .ph{position:relative;border-radius:18px;overflow:hidden;border:1px dashed var(--gold2);background:repeating-linear-gradient(135deg,rgba(217,179,110,.08) 0 14px,rgba(255,251,245,.6) 14px 28px);display:grid;place-items:center;text-align:center;color:var(--muted)}
 .ph:first-child{grid-row:span 2}
 .tour{display:grid;grid-template-columns:minmax(0,340px) minmax(0,300px);justify-content:center;align-items:center;gap:40px;margin:0 0 44px}
+.agenda{background:var(--white);border-block:1px solid var(--line)}
+.ag-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin:-26px 0 34px;padding:0;list-style:none;font-size:.86rem;color:var(--muted)}
+.ag-steps b{font-family:var(--f-serif);font-weight:500;font-size:1.15rem;color:var(--gold);margin-right:6px}
+.ag-card{max-width:860px;margin:0 auto;background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:26px 24px 24px;box-shadow:0 24px 50px -36px rgba(62,42,29,.45)}
+.ag-days{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.ag-day{flex:0 0 auto;scroll-snap-align:start;min-width:66px;padding:10px 8px;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font-family:var(--f-body);cursor:pointer;text-align:center;line-height:1.25;transition:all .2s}
+.ag-day small{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.ag-day span{font-family:var(--f-serif);font-size:1.45rem}
+.ag-day em{display:block;font-style:normal;font-size:.6rem;color:var(--gold)}
+.ag-day[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:#FFF6E6}
+.ag-day[aria-pressed="true"] small,.ag-day[aria-pressed="true"] em{color:#F1DDB8}
+.ag-day.full{opacity:.55}
+.ag-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:14px}
+.ag-slot{min-height:46px;border-radius:12px;border:1px solid #D9C3A0;background:var(--white);color:var(--ink);font-family:var(--f-body);font-size:.92rem;cursor:pointer;transition:all .2s}
+.ag-slot:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px)}
+.ag-slot[aria-pressed="true"]{background:linear-gradient(120deg,var(--gold) 0%,#C99D58 100%);border-color:var(--gold);color:#fff;font-weight:500}
+.ag-slot:disabled{cursor:not-allowed;background:transparent;border-style:dashed;border-color:var(--line);color:#BBA88F;text-decoration:line-through}
+.ag-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:.78rem;color:var(--muted)}
+.ag-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid #D9C3A0;background:var(--white)}
+.ag-legend i.s{background:var(--gold);border-color:var(--gold)}
+.ag-legend i.b{border-style:dashed;border-color:var(--line);background:transparent}
+.ag-sum{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:14px}
+.ag-sum h3{font-family:var(--f-serif);font-size:1.45rem}
+.ag-sum ul{margin:0;padding:0;list-style:none;color:var(--brown)}
+.ag-sum ul:empty::before{content:"Toque nos horários livres para selecionar.";color:var(--muted);font-size:.9rem}
+.ag-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ag-form input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--white);padding:0 14px;font:inherit;font-size:.95rem;color:var(--ink)}
+.ag-note{font-size:.8rem;color:var(--muted);margin:0}
+.ag-upd{font-size:.72rem;color:var(--muted);text-align:right;margin:10px 0 0}
+@media (max-width:600px){.ag-card{padding:20px 14px}.ag-form{grid-template-columns:1fr}.ag-slots{grid-template-columns:repeat(3,1fr)}}
 .tv{position:relative;width:100%}
 .snd{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);border:1px solid rgba(255,251,245,.7);background:rgba(62,42,29,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#FFFBF5;font:500 .68rem/1 var(--f-body);letter-spacing:.22em;text-transform:uppercase;padding:11px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .snd span{font-size:.9rem;margin-right:6px;letter-spacing:0}
@@ -230,6 +260,7 @@ a.row:hover{background:var(--white)}
       <a href="#como-funciona">Como funciona</a>
       <a href="#espaco">O espaço</a>
       <a href="#valores">Valores</a>
+      <a href="#agenda">Agenda</a>
       <a href="#sobre">Quem somos</a>
       <a href="#local">Localização</a>
     </nav>
@@ -377,6 +408,31 @@ a.row:hover{background:var(--white)}
     </div>
   </section>
 
+  <section class="agenda" id="agenda">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Agenda online</span>
+        <h2>Horários livres</h2>
+        <div class="thread"><i></i></div>
+        <p>Veja a disponibilidade em tempo real e escolha seus horários. A reserva é confirmada após o Pix.</p>
+      </div>
+      <ol class="ag-steps"><li><b>1</b>Escolha os horários</li><li><b>2</b>Envie pelo WhatsApp</li><li><b>3</b>Faça o Pix</li><li><b>4</b>Pronto, está na agenda</li></ol>
+      <div class="ag-card">
+        <div class="ag-days" id="agDays" role="group" aria-label="Escolha o dia"></div>
+        <div class="ag-slots" id="agSlots" role="group" aria-label="Horários"></div>
+        <div class="ag-legend"><span><i></i>Livre</span><span><i class="s"></i>Selecionado</span><span><i class="b"></i>Ocupado</span></div>
+        <div class="ag-sum">
+          <h3>Sua solicitação</h3>
+          <ul id="agList"></ul>
+          <div class="ag-form"><input id="agNome" placeholder="Seu nome" autocomplete="name"><input id="agArea" placeholder="Sua área (ex.: psicologia)"></div>
+          <a class="btn btn-gold" id="agBtn" href="#agenda" target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
+          <p class="ag-note">O horário fica reservado para você assim que o Pix for confirmado. Pacotes de horas também podem ser usados.</p>
+        </div>
+        <p class="ag-upd" id="agUpd"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="who">
     <div class="wrap">
       <div class="head">
@@ -457,5 +513,27 @@ a.row:hover{background:var(--white)}
 <script>try{document.querySelectorAll('[data-until]').forEach(function(e){if(new Date()>=new Date(e.dataset.until+'T00:00:00-03:00'))e.remove()})}catch(e){}</script>
 
 <script>(function(){var v=document.getElementById('tourv'),b=document.getElementById('snd');if(!v||!b)return;b.addEventListener('click',function(){var on=v.muted;v.muted=!on;if(on){v.currentTime=0;v.play();}b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=on?'<span>♪</span> Sem som':'<span>♪</span> Ouvir com som';});})();</script>
+<script>(function(){
+var D=document.getElementById('agDays');if(!D)return;
+var S=document.getElementById('agSlots'),L=document.getElementById('agList'),B=document.getElementById('agBtn'),U=document.getElementById('agUpd');
+var WD=['dom','seg','ter','qua','qui','sex','sáb'],busy=[],open=8,close=22,sel={},cur=null,days=[];
+function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function slotDate(k,h){var p=k.split('-');return new Date(Date.UTC(+p[0],p[1]-1,+p[2],h+3,0))}
+function isBusy(k,h){var a=slotDate(k,h).getTime(),b=a+3600e3;for(var i=0;i<busy.length;i++){if(a<busy[i][1]&&b>busy[i][0])return true}return a<Date.now()+30*60e3}
+function freeCount(k){var n=0;for(var h=open;h<close;h++)if(!isBusy(k,h))n++;return n}
+function fmtDay(k){var d=slotDate(k,12);return WD[d.getUTCDay()]+' '+k.slice(8)+'/'+k.slice(5,7)}
+function renderDays(){D.innerHTML='';days.forEach(function(k){var d=slotDate(k,12),n=freeCount(k),b=document.createElement('button');b.type='button';b.className='ag-day'+(n?'':' full');b.setAttribute('aria-pressed',k===cur);b.innerHTML='<small>'+WD[d.getUTCDay()]+'</small><span>'+k.slice(8)+'</span><em>'+(n?n+' livres':'lotado')+'</em>';b.onclick=function(){cur=k;renderDays();renderSlots()};D.appendChild(b)})}
+function renderSlots(){S.innerHTML='';for(var h=open;h<close;h++){(function(h){var b=document.createElement('button'),id=cur+'|'+h;b.type='button';b.className='ag-slot';b.textContent=h+'h – '+(h+1)+'h';b.disabled=isBusy(cur,h);b.setAttribute('aria-pressed',!!sel[id]);b.onclick=function(){if(sel[id])delete sel[id];else sel[id]=1;renderSlots();renderSum()};S.appendChild(b)})(h)}}
+function groups(){var g={},out=[];Object.keys(sel).forEach(function(id){var p=id.split('|');(g[p[0]]=g[p[0]]||[]).push(+p[1])});Object.keys(g).sort().forEach(function(k){var hs=g[k].sort(function(a,b){return a-b}),s=hs[0],p=s;for(var i=1;i<=hs.length;i++){if(hs[i]===p+1){p=hs[i];continue}out.push({k:k,a:s,b:p+1});s=hs[i];p=s}});return out}
+function renderSum(){var gs=groups(),tot=0;L.innerHTML='';gs.forEach(function(g){tot+=g.b-g.a;var li=document.createElement('li');li.textContent='• '+fmtDay(g.k)+', '+g.a+'h às '+g.b+'h ('+(g.b-g.a)+'h)';L.appendChild(li)});
+var n=document.getElementById('agNome').value.trim(),a=document.getElementById('agArea').value.trim();
+var msg='Oi! Vim pelo site e quero reservar o ORA 🕊️\n\n'+(gs.length?gs.map(function(g){return '• '+fmtDay(g.k)+', das '+g.a+'h às '+g.b+'h ('+(g.b-g.a)+'h)'}).join('\n')+'\nTotal: '+tot+'h':'(quero ver os horários disponíveis)')+'\n\nNome: '+n+'\nÁrea: '+a+'\n\nPode me enviar o Pix para confirmar?';
+B.href='https://wa.me/5551991785354?text='+encodeURIComponent(msg)}
+['agNome','agArea'].forEach(function(i){document.getElementById(i).addEventListener('input',renderSum)});
+var t=new Date();for(var i=0;i<21;i++){var d=new Date(t.getTime()+i*864e5-3*3600e3);days.push(d.toISOString().slice(0,10))}
+function start(data){if(data){open=data.abre||8;close=data.fecha||22;busy=(data.ocupado||[]).map(function(x){return[Date.parse(x[0]),Date.parse(x[1])]});if(data.atualizado){var u=new Date(data.atualizado);U.textContent='Agenda atualizada em '+u.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'})+' às '+u.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})}}
+cur=days.filter(function(k){return freeCount(k)>0})[0]||days[0];renderDays();renderSlots();renderSum()}
+fetch('data/agenda.json?t='+Date.now()).then(function(r){return r.json()}).then(start).catch(function(){start(null)});
+})();</script>
 </body>
 </html>

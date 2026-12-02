@@ -1,0 +1,24 @@
+name: Atualizar agenda
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  agenda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/agenda.py
+      - run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "agenda-bot"
+            git config user.email "agenda-bot@users.noreply.github.com"
+            git add data/agenda.json
+            git commit -m "Atualiza agenda"
+            git push
+          fi
