@@ -531,7 +531,7 @@ var msg='Oi! Vim pelo site e quero reservar o ORA 🕊️\n\n'+(gs.length?gs.map
 B.href='https://wa.me/5551991785354?text='+encodeURIComponent(msg)}
 ['agNome','agArea'].forEach(function(i){document.getElementById(i).addEventListener('input',renderSum)});
 var t=new Date();for(var i=0;i<21;i++){var d=new Date(t.getTime()+i*864e5-3*3600e3);days.push(d.toISOString().slice(0,10))}
-function start(data){if(data){open=data.abre||8;close=data.fecha||22;busy=(data.ocupado||[]).map(function(x){return[Date.parse(x[0]),Date.parse(x[1])]});if(data.atualizado){var u=new Date(data.atualizado);U.textContent='Agenda atualizada em '+u.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'})+' às '+u.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})}}
+function start(data){if(data){open=data.abre||8;close=data.fecha||22;busy=(data.ocupado||[]).map(function(x){return[Date.parse(x[0]),Date.parse(x[1])]});U.textContent='Sincronizada automaticamente com a agenda do ORA'}
 cur=days.filter(function(k){return freeCount(k)>0})[0]||days[0];renderDays();renderSlots();renderSum()}
 fetch('data/agenda.json?t='+Date.now()).then(function(r){return r.json()}).then(start).catch(function(){start(null)});
 })();</script>
